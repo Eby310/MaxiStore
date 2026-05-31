@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Maxistore</title>
+  <meta name="description" content="Get in touch with Maxistore via WhatsApp, phone, or email.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/contact.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div id="announcement-bar" class="announcement-bar">
+    <span class="announcement-bar__text">📦 Fast delivery across Nigeria · WhatsApp: +234 801 234 5678</span>
+    <button id="announcement-close" class="announcement-bar__close" aria-label="Dismiss"><i class="fas fa-times"></i></button>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="nav" class="nav">
+    <div class="nav__container">
+      <a href="index.html" class="nav__brand">
+        <span class="nav__brand-icon">M</span>
+        Maxistore
+      </a>
+      <div class="nav__links">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="shop.html" class="nav__link">Shop</a>
+        <a href="contact.html" class="nav__link nav__link--active">Contact</a>
+      </div>
+      <div class="nav__actions">
+        <button id="nav-search-btn" class="nav__action-btn" aria-label="Search">
+          <i class="fas fa-search"></i>
+        </button>
+        <button id="cart-btn" class="nav__action-btn" aria-label="Cart">
+          <i class="fas fa-bag-shopping"></i>
+          <span id="cart-count" class="nav__cart-count nav__cart-count--hidden">0</span>
+        </button>
+        <button id="nav-toggle" class="nav__toggle" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <div id="nav-search" class="nav-search">
+      <input id="nav-search-input" class="nav-search__input" type="text" placeholder="Search products..." autocomplete="off">
+      <button id="nav-search-close" class="announcement-bar__close" aria-label="Close search" style="top:50%;right:24px;position:absolute"><i class="fas fa-times"></i></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="nav-mobile" class="nav-mobile">
+    <a href="index.html" class="nav-mobile__link">Home</a>
+    <a href="shop.html" class="nav-mobile__link">Shop</a>
+    <a href="contact.html" class="nav-mobile__link nav-mobile__link--active">Contact</a>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-header__title">Contact Us</h1>
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb__separator"><i class="fas fa-chevron-right"></i></span>
+          <span>Contact</span>
+        </div>
+      </div>
+
+      <!-- Contact Layout -->
+      <div class="contact-layout">
+        <!-- Left: Contact Info -->
+        <div class="contact-info">
+          <h2 class="contact-info__brand">Maxistore</h2>
+          <p class="contact-info__tagline">More for less. Always.</p>
+
+          <div class="contact-info__details">
+            <div class="contact-info__item">
+              <div class="contact-info__icon"><i class="fas fa-location-dot"></i></div>
+              <div class="contact-info__text">
+                <strong>Visit us</strong><br>
+                14 Rumuola Road, Port Harcourt, Rivers State
+              </div>
+            </div>
+            <div class="contact-info__item">
+              <div class="contact-info__icon"><i class="fa-brands fa-whatsapp"></i></div>
+              <div class="contact-info__text">
+                <strong>WhatsApp</strong><br>
+                <a href="https://wa.me/2348012345678" style="color:var(--color-accent)">+234 801 234 5678</a>
+              </div>
+            </div>
+            <div class="contact-info__item">
+              <div class="contact-info__icon"><i class="fas fa-envelope"></i></div>
+              <div class="contact-info__text">
+                <strong>Email</strong><br>
+                <a href="mailto:hello@maxistore.ng" style="color:var(--color-accent)">hello@maxistore.ng</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-info__social">
+            <a href="https://instagram.com/maxistore.ng" target="_blank" class="contact-info__social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://tiktok.com/@maxistore" target="_blank" class="contact-info__social-link" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://wa.me/2348012345678" target="_blank" class="contact-info__social-link" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+
+          <div class="contact-info__hours">
+            <h4 class="contact-info__hours-title">Opening Hours</h4>
+            <div class="contact-info__hours-row">
+              <span>Mon – Sat</span>
+              <span>9am – 7pm</span>
+            </div>
+            <div class="contact-info__hours-row">
+              <span>Sunday</span>
+              <span>11am – 5pm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Contact Cards -->
+        <div class="contact-cards">
+          <!-- WhatsApp Card -->
+          <div class="contact-card contact-card--primary">
+            <div class="contact-card__icon contact-card__icon--whatsapp"><i class="fa-brands fa-whatsapp"></i></div>
+            <h3 class="contact-card__title">Chat with us on WhatsApp</h3>
+            <p class="contact-card__text">We respond in minutes, 7 days a week.</p>
+            <button id="contact-whatsapp-btn" class="btn btn--whatsapp btn--lg"><i class="fa-brands fa-whatsapp"></i> Start Chat</button>
+          </div>
+
+          <!-- Call Card -->
+          <div class="contact-card">
+            <div class="contact-card__icon contact-card__icon--call"><i class="fas fa-phone"></i></div>
+            <h3 class="contact-card__title">Call us directly</h3>
+            <p class="contact-card__value">+234 801 234 5678</p>
+            <button id="contact-call-btn" class="btn btn--secondary btn--lg"><i class="fas fa-phone"></i> Call Now</button>
+          </div>
+
+          <!-- Email Card -->
+          <div class="contact-card">
+            <div class="contact-card__icon contact-card__icon--email"><i class="fas fa-envelope"></i></div>
+            <h3 class="contact-card__title">Send us an email</h3>
+            <p class="contact-card__value">hello@maxistore.ng</p>
+            <button id="contact-email-btn" class="btn btn--secondary btn--lg"><i class="fas fa-envelope"></i> Send Email</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">Maxistore</div>
+        <p class="footer__tagline">More for less. Always.</p>
+        <div class="footer__social">
+          <a href="https://instagram.com/maxistore.ng" target="_blank" class="footer__social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://tiktok.com/@maxistore" target="_blank" class="footer__social-link" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="https://wa.me/2348012345678" target="_blank" class="footer__social-link" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer__heading">Quick Links</h4>
+        <div class="footer__links">
+          <a href="index.html" class="footer__link">Home</a>
+          <a href="shop.html" class="footer__link">Shop</a>
+          <a href="contact.html" class="footer__link">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer__heading">Contact</h4>
+        <div class="footer__contact-item">
+          <i class="fas fa-location-dot footer__contact-icon"></i>
+          <span>14 Rumuola Road, Port Harcourt, Rivers State</span>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-phone footer__contact-icon"></i>
+          <span>+234 801 234 5678</span>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-envelope footer__contact-icon"></i>
+          <span>hello@maxistore.ng</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      &copy; 2025 Maxistore &middot; Port Harcourt, Nigeria
+    </div>
+  </footer>
+
+  <!-- Cart Overlay -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+
+  <!-- Cart Drawer -->
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Your Cart <span class="cart-drawer__count"></span></h2>
+      <button id="cart-close" class="cart-drawer__close" aria-label="Close cart"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-drawer__body">
+      <div id="cart-empty" class="cart-drawer__empty">
+        <i class="fas fa-bag-shopping cart-drawer__empty-icon"></i>
+        <p class="cart-drawer__empty-text">Your cart is empty</p>
+        <a href="shop.html" class="cart-drawer__empty-link" onclick="closeCart()">Browse Products <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div id="cart-items" class="cart-drawer__items"></div>
+    </div>
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__total">
+        <span class="cart-drawer__total-label">Total</span>
+        <span id="cart-total-amount" class="cart-drawer__total-amount">₦0</span>
+      </div>
+      <div class="cart-drawer__actions">
+        <button id="cart-whatsapp-btn" class="btn btn--whatsapp btn--full"><i class="fa-brands fa-whatsapp"></i> Send Enquiry on WhatsApp</button>
+        <a id="cart-continue" class="cart-drawer__continue" href="#">Continue Shopping</a>
+      </div>
+    </div>
+  </aside>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maxistore — More for less. Always.</title>
+  <meta name="description" content="Phones, laptops, audio and accessories. Genuine products. Fast delivery across Nigeria.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div id="announcement-bar" class="announcement-bar">
+    <span class="announcement-bar__text">📦 Fast delivery across Nigeria · WhatsApp: +234 801 234 5678</span>
+    <button id="announcement-close" class="announcement-bar__close" aria-label="Dismiss"><i class="fas fa-times"></i></button>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="nav" class="nav">
+    <div class="nav__container">
+      <a href="index.html" class="nav__brand">
+        <span class="nav__brand-icon">M</span>
+        Maxistore
+      </a>
+      <div class="nav__links">
+        <a href="index.html" class="nav__link nav__link--active">Home</a>
+        <a href="shop.html" class="nav__link">Shop</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </div>
+      <div class="nav__actions">
+        <button id="nav-search-btn" class="nav__action-btn" aria-label="Search">
+          <i class="fas fa-search"></i>
+        </button>
+        <button id="cart-btn" class="nav__action-btn" aria-label="Cart">
+          <i class="fas fa-bag-shopping"></i>
+          <span id="cart-count" class="nav__cart-count nav__cart-count--hidden">0</span>
+        </button>
+        <button id="nav-toggle" class="nav__toggle" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Inline Search -->
+    <div id="nav-search" class="nav-search">
+      <input id="nav-search-input" class="nav-search__input" type="text" placeholder="Search products..." autocomplete="off">
+      <button id="nav-search-close" class="announcement-bar__close" aria-label="Close search" style="top:50%;right:24px;position:absolute"><i class="fas fa-times"></i></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="nav-mobile" class="nav-mobile">
+    <a href="index.html" class="nav-mobile__link nav-mobile__link--active">Home</a>
+    <a href="shop.html" class="nav-mobile__link">Shop</a>
+    <a href="contact.html" class="nav-mobile__link">Contact</a>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__container">
+        <div class="hero__content">
+          <p class="hero__eyebrow anim-fade-up">PORT HARCOURT'S GADGET STORE</p>
+          <h1 class="hero__headline anim-fade-up">
+            More for less.
+            <span class="hero__headline-accent">Always.</span>
+          </h1>
+          <p class="hero__subtext anim-fade-up">
+            Phones, laptops, audio and accessories.<br>
+            Genuine products. Fast delivery across Nigeria.
+          </p>
+          <div class="hero__actions anim-fade-up">
+            <a href="shop.html" class="btn btn--primary btn--lg">Shop Now <i class="fas fa-arrow-right"></i></a>
+            <button id="hero-whatsapp-btn" class="btn btn--whatsapp btn--lg"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</button>
+          </div>
+        </div>
+        <div id="hero-products" class="hero__products"></div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-strip">
+      <div class="trust-strip__grid">
+        <div class="trust-strip__item anim-fade-up">
+          <div class="trust-strip__icon"><i class="fas fa-truck"></i></div>
+          <div>
+            <div class="trust-strip__label">Fast Delivery</div>
+            <div class="trust-strip__desc">Lagos, PH, Abuja &amp; more</div>
+          </div>
+        </div>
+        <div class="trust-strip__item anim-fade-up">
+          <div class="trust-strip__icon"><i class="fas fa-check"></i></div>
+          <div>
+            <div class="trust-strip__label">Genuine Products</div>
+            <div class="trust-strip__desc">100% authentic</div>
+          </div>
+        </div>
+        <div class="trust-strip__item anim-fade-up">
+          <div class="trust-strip__icon"><i class="fas fa-message"></i></div>
+          <div>
+            <div class="trust-strip__label">WhatsApp Support</div>
+            <div class="trust-strip__desc">Instant response</div>
+          </div>
+        </div>
+        <div class="trust-strip__item anim-fade-up">
+          <div class="trust-strip__icon"><i class="fas fa-rotate-left"></i></div>
+          <div>
+            <div class="trust-strip__label">Easy Returns</div>
+            <div class="trust-strip__desc">7-day return policy</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories container">
+      <h2 class="section-title anim-fade-up">Shop by Category</h2>
+      <div id="category-grid" class="category-grid"></div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured container">
+      <div class="featured__header anim-fade-up">
+        <div>
+          <h2 class="section-title">Featured Products</h2>
+          <p class="section-subtitle">Hand-picked for you</p>
+        </div>
+      </div>
+      <div id="featured-grid" class="grid-4" data-stagger></div>
+      <div class="featured__cta anim-fade-up">
+        <a href="shop.html" class="btn btn--ghost btn--lg">View All Products <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <div class="container">
+      <div class="promo-banner anim-fade-up">
+        <div class="promo-banner__text">
+          <h3 class="promo-banner__heading">Order on WhatsApp</h3>
+          <p class="promo-banner__sub">We respond in minutes, 7 days a week.</p>
+        </div>
+        <button id="promo-whatsapp-btn" class="btn promo-banner__btn btn--lg"><i class="fa-brands fa-whatsapp"></i> Chat Now</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">Maxistore</div>
+        <p class="footer__tagline">More for less. Always.</p>
+        <div class="footer__social">
+          <a href="https://instagram.com/maxistore.ng" target="_blank" class="footer__social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://tiktok.com/@maxistore" target="_blank" class="footer__social-link" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="https://wa.me/2348012345678" target="_blank" class="footer__social-link" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer__heading">Quick Links</h4>
+        <div class="footer__links">
+          <a href="index.html" class="footer__link">Home</a>
+          <a href="shop.html" class="footer__link">Shop</a>
+          <a href="contact.html" class="footer__link">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer__heading">Contact</h4>
+        <div class="footer__contact-item">
+          <i class="fas fa-location-dot footer__contact-icon"></i>
+          <span>14 Rumuola Road, Port Harcourt, Rivers State</span>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-phone footer__contact-icon"></i>
+          <span>+234 801 234 5678</span>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-envelope footer__contact-icon"></i>
+          <span>hello@maxistore.ng</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      &copy; 2025 Maxistore &middot; Port Harcourt, Nigeria
+    </div>
+  </footer>
+
+  <!-- Cart Overlay -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+
+  <!-- Cart Drawer -->
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Your Cart <span id="cart-count-drawer" class="cart-drawer__count"></span></h2>
+      <button id="cart-close" class="cart-drawer__close" aria-label="Close cart"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-drawer__body">
+      <div id="cart-empty" class="cart-drawer__empty">
+        <i class="fas fa-bag-shopping cart-drawer__empty-icon"></i>
+        <p class="cart-drawer__empty-text">Your cart is empty</p>
+        <a href="shop.html" class="cart-drawer__empty-link" onclick="closeCart()">Browse Products <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div id="cart-items" class="cart-drawer__items"></div>
+    </div>
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__total">
+        <span class="cart-drawer__total-label">Total</span>
+        <span id="cart-total-amount" class="cart-drawer__total-amount">₦0</span>
+      </div>
+      <div class="cart-drawer__actions">
+        <button id="cart-whatsapp-btn" class="btn btn--whatsapp btn--full"><i class="fa-brands fa-whatsapp"></i> Send Enquiry on WhatsApp</button>
+        <a id="cart-continue" class="cart-drawer__continue" href="#">Continue Shopping</a>
+      </div>
+    </div>
+  </aside>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

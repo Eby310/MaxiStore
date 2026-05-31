@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Maxistore</title>
+  <meta name="description" content="Browse our full catalogue of phones, laptops, audio and accessories.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/shop.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div id="announcement-bar" class="announcement-bar">
+    <span class="announcement-bar__text">📦 Fast delivery across Nigeria · WhatsApp: +234 801 234 5678</span>
+    <button id="announcement-close" class="announcement-bar__close" aria-label="Dismiss"><i class="fas fa-times"></i></button>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="nav" class="nav">
+    <div class="nav__container">
+      <a href="index.html" class="nav__brand">
+        <span class="nav__brand-icon">M</span>
+        Maxistore
+      </a>
+      <div class="nav__links">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="shop.html" class="nav__link nav__link--active">Shop</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </div>
+      <div class="nav__actions">
+        <button id="nav-search-btn" class="nav__action-btn" aria-label="Search">
+          <i class="fas fa-search"></i>
+        </button>
+        <button id="cart-btn" class="nav__action-btn" aria-label="Cart">
+          <i class="fas fa-bag-shopping"></i>
+          <span id="cart-count" class="nav__cart-count nav__cart-count--hidden">0</span>
+        </button>
+        <button id="nav-toggle" class="nav__toggle" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <div id="nav-search" class="nav-search">
+      <input id="nav-search-input" class="nav-search__input" type="text" placeholder="Search products..." autocomplete="off">
+      <button id="nav-search-close" class="announcement-bar__close" aria-label="Close search" style="top:50%;right:24px;position:absolute"><i class="fas fa-times"></i></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="nav-mobile" class="nav-mobile">
+    <a href="index.html" class="nav-mobile__link">Home</a>
+    <a href="shop.html" class="nav-mobile__link nav-mobile__link--active">Shop</a>
+    <a href="contact.html" class="nav-mobile__link">Contact</a>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-header__title">All Products</h1>
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb__separator"><i class="fas fa-chevron-right"></i></span>
+          <span>Shop</span>
+        </div>
+      </div>
+
+      <!-- Shop Layout -->
+      <div class="shop-layout">
+        <!-- Sidebar -->
+        <aside class="shop-sidebar" id="shop-sidebar">
+          <div class="shop-sidebar__inner">
+            <div class="shop-sidebar__header">
+              <span class="shop-sidebar__title">Filters</span>
+              <button id="shop-sidebar-clear" class="shop-sidebar__clear">Clear all</button>
+            </div>
+
+            <!-- Category -->
+            <div class="shop-filter-group">
+              <span class="shop-filter-group__label">Category</span>
+              <div class="shop-filter-categories">
+                <button class="shop-filter-category shop-filter-category--active" data-category="All">
+                  <span class="shop-filter-category__radio"></span>
+                  All
+                </button>
+                <button class="shop-filter-category" data-category="Phones">
+                  <span class="shop-filter-category__radio"></span>
+                  Phones
+                </button>
+                <button class="shop-filter-category" data-category="Laptops">
+                  <span class="shop-filter-category__radio"></span>
+                  Laptops
+                </button>
+                <button class="shop-filter-category" data-category="Audio">
+                  <span class="shop-filter-category__radio"></span>
+                  Audio
+                </button>
+                <button class="shop-filter-category" data-category="Accessories">
+                  <span class="shop-filter-category__radio"></span>
+                  Accessories
+                </button>
+              </div>
+            </div>
+
+            <!-- Price Range -->
+            <div class="shop-filter-group">
+              <span class="shop-filter-group__label">Price Range</span>
+              <div class="price-range">
+                <input id="shop-min-price" class="price-range__input" type="number" placeholder="Min ₦" min="0">
+                <span style="color:var(--color-text-light);font-size:13px">—</span>
+                <input id="shop-max-price" class="price-range__input" type="number" placeholder="Max ₦" min="0">
+              </div>
+              <button id="shop-price-apply" class="price-range__apply" style="margin-top:8px;width:100%">Apply</button>
+            </div>
+
+            <!-- In Stock -->
+            <div class="shop-filter-group">
+              <span class="shop-filter-group__label">Availability</span>
+              <div id="shop-stock-toggle" class="toggle-switch">
+                <div id="shop-stock-track" class="toggle-switch__track">
+                  <div class="toggle-switch__thumb"></div>
+                </div>
+                <span>In stock only</span>
+              </div>
+            </div>
+
+            <button id="shop-apply-filters" class="btn btn--primary shop-sidebar__apply-btn">Apply Filters</button>
+          </div>
+        </aside>
+
+        <!-- Products Area -->
+        <div class="shop-products">
+          <!-- Search -->
+          <div class="shop-search">
+            <i class="fas fa-search shop-search__icon"></i>
+            <input id="shop-search-input" class="shop-search__input" type="text" placeholder="Search phones, laptops, accessories..." autocomplete="off">
+            <button id="shop-search-clear" class="shop-search__clear"><i class="fas fa-times"></i></button>
+          </div>
+
+          <!-- Sort & Count -->
+          <div class="shop-toolbar">
+            <div class="shop-count">
+              Showing <span id="shop-count-num" class="shop-count__num">20</span> products
+            </div>
+            <div class="shop-sort">
+              <span class="shop-sort__label">Sort by</span>
+              <select id="shop-sort" class="shop-sort__select">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="newest">Newest</option>
+                <option value="name-asc">Name A–Z</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Grid -->
+          <div id="shop-grid" class="shop-grid"></div>
+
+          <!-- Empty State -->
+          <div id="shop-empty" class="shop-empty">
+            <i class="fas fa-search shop-empty__icon"></i>
+            <h3 class="shop-empty__title">No products found</h3>
+            <p class="shop-empty__text">Try adjusting your search or filter criteria.</p>
+            <button id="shop-empty-clear" class="btn btn--secondary" onclick="document.getElementById('shop-sidebar-clear').click()">Clear Filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Filter Trigger -->
+    <div id="shop-mobile-trigger" class="shop-mobile-trigger">
+      <button class="btn btn--primary btn--full"><i class="fas fa-sliders"></i> Filter &amp; Sort</button>
+    </div>
+
+    <!-- Mobile Filter Drawer Overlay -->
+    <div id="shop-mobile-overlay" class="shop-mobile-overlay"></div>
+
+    <!-- Mobile Filter Drawer -->
+    <div id="shop-mobile-drawer" class="shop-mobile-drawer">
+      <div class="shop-mobile-drawer__header">
+        <span class="shop-mobile-drawer__title">Filters</span>
+        <button id="shop-mobile-close" class="shop-mobile-drawer__close" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+
+      <div class="shop-filter-group">
+        <span class="shop-filter-group__label">Category</span>
+        <div class="shop-filter-categories">
+          <button class="shop-filter-category shop-filter-category--active" data-category="All">
+            <span class="shop-filter-category__radio"></span>
+            All
+          </button>
+          <button class="shop-filter-category" data-category="Phones">
+            <span class="shop-filter-category__radio"></span>
+            Phones
+          </button>
+          <button class="shop-filter-category" data-category="Laptops">
+            <span class="shop-filter-category__radio"></span>
+            Laptops
+          </button>
+          <button class="shop-filter-category" data-category="Audio">
+            <span class="shop-filter-category__radio"></span>
+            Audio
+          </button>
+          <button class="shop-filter-category" data-category="Accessories">
+            <span class="shop-filter-category__radio"></span>
+            Accessories
+          </button>
+        </div>
+      </div>
+
+      <div class="shop-filter-group">
+        <span class="shop-filter-group__label">Price Range</span>
+        <div class="price-range">
+          <input id="shop-mobile-min-price" class="price-range__input" type="number" placeholder="Min ₦" min="0">
+          <span style="color:var(--color-text-light);font-size:13px">—</span>
+          <input id="shop-mobile-max-price" class="price-range__input" type="number" placeholder="Max ₦" min="0">
+        </div>
+      </div>
+
+      <div class="shop-filter-group">
+        <span class="shop-filter-group__label">Sort by</span>
+        <select id="shop-mobile-sort" class="shop-sort__select" style="width:100%">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="newest">Newest</option>
+          <option value="name-asc">Name A–Z</option>
+        </select>
+      </div>
+
+      <button id="shop-mobile-apply" class="btn btn--primary btn--full" style="margin-top:16px">Apply Filters</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">Maxistore</div>
+        <p class="footer__tagline">More for less. Always.</p>
+        <div class="footer__social">
+          <a href="https://instagram.com/maxistore.ng" target="_blank" class="footer__social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://tiktok.com/@maxistore" target="_blank" class="footer__social-link" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="https://wa.me/2348012345678" target="_blank" class="footer__social-link" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer__heading">Quick Links</h4>
+        <div class="footer__links">
+          <a href="index.html" class="footer__link">Home</a>
+          <a href="shop.html" class="footer__link">Shop</a>
+          <a href="contact.html" class="footer__link">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer__heading">Contact</h4>
+        <div class="footer__contact-item">
+          <i class="fas fa-location-dot footer__contact-icon"></i>
+          <span>14 Rumuola Road, Port Harcourt, Rivers State</span>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-phone footer__contact-icon"></i>
+          <span>+234 801 234 5678</span>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-envelope footer__contact-icon"></i>
+          <span>hello@maxistore.ng</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      &copy; 2025 Maxistore &middot; Port Harcourt, Nigeria
+    </div>
+  </footer>
+
+  <!-- Cart Overlay -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+
+  <!-- Cart Drawer -->
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Your Cart <span class="cart-drawer__count"></span></h2>
+      <button id="cart-close" class="cart-drawer__close" aria-label="Close cart"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-drawer__body">
+      <div id="cart-empty" class="cart-drawer__empty">
+        <i class="fas fa-bag-shopping cart-drawer__empty-icon"></i>
+        <p class="cart-drawer__empty-text">Your cart is empty</p>
+        <a href="shop.html" class="cart-drawer__empty-link" onclick="closeCart()">Browse Products <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div id="cart-items" class="cart-drawer__items"></div>
+    </div>
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__total">
+        <span class="cart-drawer__total-label">Total</span>
+        <span id="cart-total-amount" class="cart-drawer__total-amount">₦0</span>
+      </div>
+      <div class="cart-drawer__actions">
+        <button id="cart-whatsapp-btn" class="btn btn--whatsapp btn--full"><i class="fa-brands fa-whatsapp"></i> Send Enquiry on WhatsApp</button>
+        <a id="cart-continue" class="cart-drawer__continue" href="#">Continue Shopping</a>
+      </div>
+    </div>
+  </aside>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/shop.js"></script>
+</body>
+</html>
